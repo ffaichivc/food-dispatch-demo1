@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Dispatch System Demo</title>
+
+<style>
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#2d89ef;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+button{
+    background:#2d89ef;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#f0f0f0;
+}
+
+.result{
+    margin-top:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Food Dispatch System Demo</h1>
+<p>外卖配送调度系统演示</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>订单列表</h2>
+
+<table>
+<tr>
+<th>订单</th>
+<th>距离(km)</th>
+</tr>
+
+<tr>
+<td>O001</td>
+<td>1.2</td>
+</tr>
+
+<tr>
+<td>O002</td>
+<td>2.5</td>
+</tr>
+
+<tr>
+<td>O003</td>
+<td>0.8</td>
+</tr>
+</table>
+</div>
+
+<div class="card">
+<h2>骑手列表</h2>
+
+<table>
+<tr>
+<th>骑手</th>
+<th>当前负载</th>
+</tr>
+
+<tr>
+<td>R001</td>
+<td>1</td>
+</tr>
+
+<tr>
+<td>R002</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>R003</td>
+<td>2</td>
+</tr>
+</table>
+</div>
+
+<div class="card">
+<h2>调度模拟</h2>
+
+<button onclick="dispatch()">开始调度</button>
+
+<div class="result" id="result">
+等待调度...
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function dispatch(){
+
+const results=[
+"订单 O001 → 骑手 R002",
+"订单 O002 → 骑手 R001",
+"订单 O003 → 骑手 R002",
+"合单配送成功：O001 + O003",
+"预计总配送时间：18分钟"
+];
+
+document.getElementById("result").innerHTML=
+results.join("<br>");
+
+}
+
+</script>
+
+</body>
+</html>
